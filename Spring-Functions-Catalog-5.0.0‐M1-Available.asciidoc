@@ -1,4 +1,4 @@
-On behalf of Spring Cloud Dataflow team, it is my pleasure to introduce you into Spring Functions Catalog.
+On behalf of Spring Cloud Dataflow team, it is my pleasure to introduce you to Spring Functions Catalog.
 The project's primary focus is to provide a set of standalone Java functions that can be useful in the end-user applications as-is.
 All the published artifacts are, essentially, auto-configurations for some specific `Supplier`, `Function` or `Consumer`.
 
@@ -18,16 +18,19 @@ Therefore, the next our natural step is to migrate Stream Applications to use th
 However, the goal of Spring Functions Catalog is not only to feed Stream Applications.
 Because all of them are independent artifacts of an auto-configuration for a single `Supplier`, `Function` or `Consumer` with specific job to do, these functions can simply be added into classpath and used in the target project as-is or composed with other tasks.
 Most of these functions provide an auto-configuration for specific Spring Integration https://docs.spring.io/spring-integration/reference/endpoint-summary.html#endpoint-summary[Channel Adapter].
-For example, the `sftpSupplier` connects to the SFTP and polls files from a remote directory.
-The `kafkaPublisher` (the `java.util.function.Consumer` implementation) produces records into Apache Kafka topic.
-The `aggregatorFunction` groups multiple inputs into one according to some correlation key.
+
+Here are just a few examples:
+
+- the `sftpSupplier` connects to a SFTP server and polls files from a remote directory and "supplies" the files to your application
+- the `kafkaPublisher` (the `java.util.function.Consumer` implementation) produces records into an Apache Kafka topic
+- the `aggregatorFunction` groups multiple inputs into one according to some correlation key
 
 After being auto-configured into the `ApplicationContext`, these function can be injected into to the target service and composed with plain Java API (see `Function.andThen(Function)`).
 However, better (and more natural for Spring applications) way is to use https://spring.io/projects/spring-cloud-function[Spring Cloud Function] project capabilities.
 For example, the `FunctionFlowBuilder` from https://docs.spring.io/spring-cloud-function/docs/current/reference/html/spring-integration.html#spring-integration[Spring Cloud Function Integration] module can be used to compose an `IntegrationFlow` for any complex solution.
 Another way is to compose them by names via `spring.cloud.function.definition` configuration property.
 
-As a proof of concept the `time-spel-log` sample in the project repository has these dependencies:
+As a proof of concept the https://github.com/spring-cloud/spring-functions-catalog/tree/main/samples/time-spel-log[time-spel-log sample] in the project repository has these dependencies:
 
 [source,groovy]
 ----
